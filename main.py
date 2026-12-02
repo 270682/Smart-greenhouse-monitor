@@ -63,12 +63,15 @@ def evaluate_greenhouse(state, tolerances):
         "soil": soil is None or soil < s_min or soil > s_max,
     }
 
-    # Fan control with hysteresis (turns ON above upper limit, OFF at target)
+    # Fan control with hysteresis (turns ON above upper limit, OFF at target + 0.5 * tolerance)
     if temp is None or hum is None:
         state["fan_on"] = False
     elif temp > t_max or hum > h_max:
         state["fan_on"] = True
-    elif temp <= targets["temp"] and hum <= targets["hum"]:
+    elif (
+        temp <= targets["temp"] + 0.5 * tolerances["temp"]
+        and hum <= targets["hum"] + 0.5 * tolerances["hum"]
+    ):
         state["fan_on"] = False
 
     # RGB LED status color ordered by priority
