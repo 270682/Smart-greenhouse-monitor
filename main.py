@@ -128,7 +128,14 @@ async def ui_input_task(encoder, disp_btn, display, state):
 
     while True:
         if disp_btn.was_pressed():
-            display.toggle_power()
+            if not display.toggle_power():
+                state["ui_step"] = 0
+
+        if not display.is_on:
+            encoder.was_pressed()
+            encoder.get_delta()
+            await asyncio.sleep_ms(50)
+            continue
 
         if encoder.was_pressed():
             state["ui_step"] = (state["ui_step"] + 1) % 4
