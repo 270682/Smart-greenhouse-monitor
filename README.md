@@ -1,6 +1,7 @@
 # Chytré monitorování skleníku
 
 > Semestrální projekt předmětu Digitální elektronika 2
+> Při tvorbě projektu byl využit jazykový model Gemini 4 Hydrogen.
 
 ## Členové týmu
 
@@ -19,6 +20,12 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 
 ### Demonstrační video
 [Ukázka funkčního prototypu](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQBKt2cvN1xuQYBEpv63jy45AeJU8WiOvKaWpDc8KXo3xUg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
+
+### Problém při integraci senzoru vlhkosti půdy
+
+Během oživování hardwaru se u kapacitního senzoru vlhkosti půdy projevily komplikace. I když výrobce udává, že je možné senzor napájet 3,3 V, při tomto napájecím napětí nefungoval správně. Při napájení 5 V senzor pracoval podle očekávání – při měření na suchém vzduchu byla hodnota výstupního napětí okolo **4,3 V** a při ponoření sensoru do vody se pohybovala okolo **3,2 V**. 
+
+Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi Pico W** (jehož ADC vstupy tolerují maximálně **3,3 V**), bylo by potřeba výstupní napětí snížit pomocí odporového děliče. Senzor má však vysokou výstupní impedanci (chová se jako měkký zdroj) a při pokusu o použití nízkoohmových rezistorů dostupných v laboratoři došlo k zatížení výstupu a poklesu napětí na pouhých **300 mV**, což znemožnilo jakékoliv smysluplné měření.
 
 ## Vstupní moduly
 
@@ -50,7 +57,7 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 ### Rotační enkodér (KY-040)
 * Rotační enkodér s neomezeným úhlem otáčení, mechanickou aretací kroků a integrovaným spínacím tlačítkem v ose hřídele.
 * Při otáčení modul generuje přes piny `CLK` a `DT` dva fázově posunuté obdélníkové signály. Podle pořadí náběžných/sestupných je možné určit směr otáčení.
-* Slouží jako hlavní ovládací prvek uživatelského rozhraní. Dlouhým stiskem tlačítka se volí mezi módem zobrazení a modém nastavovaní ideálních podmínek ve skleníku. Ty se nastavují otačením.
+* Slouží jako hlavní ovládací prvek uživatelského rozhraní. Krátkým stiskem tlačítka se cyklicky přepíná mezi obrazovkou měření a nastavováním cílových hodnot jednotlivých veličin, které se upravují otáčením.
 * [Odkaz](https://wokwi.com/projects/481477403419581441) na simulaci v online programu Wokwi s testem použitého ovladače.
 
 | Pin modulu | Odpovídající pin mikrokontroléru | Funkce |
@@ -154,4 +161,21 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 | `led_driver.py` | Vlastní implementace |
 | `rotary_encoder.py` | Vlastní implementace |
 
+## Struktura repozitáře
 
+```text
+├── drivers/                    # Vlastní objektové ovladače hardwaru
+│   ├── oled_driver.py          # Rozhraní OLED displeje (dědí z SH1106_I2C)
+│   ├── soil_moisture_driver.py # Čtení a kalibrace senzoru vlhkosti půdy
+│   ├── relay_driver.py         # Ovládání relé ventilátoru (Active LOW)
+│   ├── led_driver.py           # Řízení stavové RGB LED (WS2812)
+│   └── rotary_encoder.py       # Obsluha rotačního enkodéru KY-040 (IRQ + tlačítko)
+├── lib/                        # Převzaté knihovny ze cvičení
+│   ├── sh1106.py               # Nízkoúrovňový ovladač displeje SH1106
+│   ├── bme280.py               # Ovladač senzoru BME280
+│   ├── adc_read.py             # Pomocné funkce pro průměrování ADC
+│   └── gpio_devices.py         # Obsluha tlačítka s ošetřením zákmitů (Button)
+├── docs/                       # Zdrojové soubory Sphinx dokumentace a schémata
+├── config.py                   # Konfigurace GPIO pinů, výchozích limitů a tolerancí
+├── main.py                     # Hlavní aplikační logika
+└── README.md                   # Dokumentace projektu
