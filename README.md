@@ -15,6 +15,11 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 
 <img width="2869" height="1733" alt="obrazek" src="https://github.com/user-attachments/assets/f844f850-31c6-4a97-8dba-ec76d1d7c3b1" />
 
+## Realizace
+
+### Demonstrační video
+[Ukázka funkčního prototypu](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQBKt2cvN1xuQYBEpv63jy45AeJU8WiOvKaWpDc8KXo3xUg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
+
 ## Vstupní moduly
 
 ### BME280 
