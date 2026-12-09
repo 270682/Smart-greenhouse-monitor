@@ -1,0 +1,213 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>drivers.rotary_encoder &mdash; Smart Greenhouse Monitor  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Smart Greenhouse Monitor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">drivers</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Smart Greenhouse Monitor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">drivers.rotary_encoder</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for drivers.rotary_encoder</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Rotary encoder driver (KY-040) for the Smart Greenhouse Monitor.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gpio_devices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+
+<div class="viewcode-block" id="RotaryEncoder">
+<a class="viewcode-back" href="../../drivers.html#drivers.rotary_encoder.RotaryEncoder">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RotaryEncoder</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    This driver handles rotation steps and debounced push-button presses of a KY-040 rotary encoder.</span>
+<span class="sd">    """</span>
+
+    <span class="n">DEFAULT_CLK_PIN</span> <span class="o">=</span> <span class="mi">13</span>
+    <span class="n">DEFAULT_DT_PIN</span> <span class="o">=</span> <span class="mi">14</span>
+    <span class="n">DEFAULT_SW_PIN</span> <span class="o">=</span> <span class="mi">15</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">clk_pin</span><span class="o">=</span><span class="n">DEFAULT_CLK_PIN</span><span class="p">,</span>
+        <span class="n">dt_pin</span><span class="o">=</span><span class="n">DEFAULT_DT_PIN</span><span class="p">,</span>
+        <span class="n">sw_pin</span><span class="o">=</span><span class="n">DEFAULT_SW_PIN</span><span class="p">,</span>
+        <span class="n">rot_debounce_ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialize the rotary encoder GPIO pins, push button, and rotation interrupt.</span>
+
+<span class="sd">        :param clk_pin: GPIO pin number connected to encoder CLK. Defaults to 13.</span>
+<span class="sd">        :param dt_pin: GPIO pin number connected to encoder DT. Defaults to 14.</span>
+<span class="sd">        :param sw_pin: GPIO pin number connected to encoder SW. Defaults to 15.</span>
+<span class="sd">        :param rot_debounce_ms: Minimum interval in ms between valid rotation steps. Defaults to 5.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clk</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">clk_pin</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">dt_pin</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sw</span> <span class="o">=</span> <span class="n">Button</span><span class="p">(</span><span class="n">sw_pin</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">rot_debounce_ms</span> <span class="o">=</span> <span class="n">rot_debounce_ms</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_delta</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_last_rot_ms</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">clk</span><span class="o">.</span><span class="n">irq</span><span class="p">(</span><span class="n">trigger</span><span class="o">=</span><span class="n">Pin</span><span class="o">.</span><span class="n">IRQ_FALLING</span><span class="p">,</span> <span class="n">handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_on_rotate</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pin</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Hardware interrupt handler recording rotation direction and step count."""</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_last_rot_ms</span><span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot_debounce_ms</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_last_rot_ms</span> <span class="o">=</span> <span class="n">now</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clk</span><span class="o">.</span><span class="n">value</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_delta</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_delta</span> <span class="o">-=</span> <span class="mi">1</span>
+
+<div class="viewcode-block" id="RotaryEncoder.get_delta">
+<a class="viewcode-back" href="../../drivers.html#drivers.rotary_encoder.RotaryEncoder.get_delta">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_delta</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return accumulated rotation steps since the last call and reset the counter.</span>
+
+<span class="sd">        :return: Signed integer step count (+ clockwise, - counter-clockwise).</span>
+<span class="sd">        """</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_delta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_delta</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">steps</span></div>
+
+
+<div class="viewcode-block" id="RotaryEncoder.was_pressed">
+<a class="viewcode-back" href="../../drivers.html#drivers.rotary_encoder.RotaryEncoder.was_pressed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">was_pressed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">debounce_ms</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Detect a single debounced press of the encoder push button.</span>
+
+<span class="sd">        :param debounce_ms: Debounce interval in milliseconds. Defaults to 20.</span>
+<span class="sd">        :return: True once when a stable button press occurs, False otherwise.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sw</span><span class="o">.</span><span class="n">was_pressed</span><span class="p">(</span><span class="n">debounce_ms</span><span class="o">=</span><span class="n">debounce_ms</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="demo">
+<a class="viewcode-back" href="../../drivers.html#drivers.rotary_encoder.demo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">demo</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Code designed to test rotation and button press of the RotaryEncoder class."""</span>
+    <span class="n">encoder</span> <span class="o">=</span> <span class="n">RotaryEncoder</span><span class="p">()</span>
+    <span class="n">step_total</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Rotate encoder or press button; press Ctrl+C to stop."</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">encoder</span><span class="o">.</span><span class="n">was_pressed</span><span class="p">():</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Button pressed!"</span><span class="p">)</span>
+
+            <span class="n">delta</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">get_delta</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">delta</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">step_total</span> <span class="o">+=</span> <span class="n">delta</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Delta: </span><span class="si">{</span><span class="n">delta</span><span class="si">:</span><span class="s2">+d</span><span class="si">}</span><span class="s2">   Total: </span><span class="si">{</span><span class="n">step_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+
+    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Program stopped. Exiting..."</span><span class="p">)</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">demo</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Bacovcin, Jan Rozik.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

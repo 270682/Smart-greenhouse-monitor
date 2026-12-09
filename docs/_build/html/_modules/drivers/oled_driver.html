@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>drivers.oled_driver &mdash; Smart Greenhouse Monitor  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Smart Greenhouse Monitor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">drivers</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Smart Greenhouse Monitor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">drivers.oled_driver</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for drivers.oled_driver</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">OLED display driver for the Smart Greenhouse Monitor. Inherits from SH1106_I2C.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sh1106</span><span class="w"> </span><span class="kn">import</span> <span class="n">SH1106_I2C</span>
+
+
+<div class="viewcode-block" id="oled_driver">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">oled_driver</span><span class="p">(</span><span class="n">SH1106_I2C</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    This driver provides functions for displaying live measured data and for displaying the settings of desired setpoints.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i2c</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">addr</span><span class="o">=</span><span class="mh">0x3C</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialize the SH1106 OLED display over I2C.</span>
+
+<span class="sd">        :param i2c: Initialized machine.I2C object (e.g. I2C(0) on GP4/GP5).</span>
+<span class="sd">        :param width: Display width in pixels. Defaults to 128.</span>
+<span class="sd">        :param height: Display height in pixels. Defaults to 64.</span>
+<span class="sd">        :param addr: I2C address of the OLED controller. Defaults to 0x3C.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">i2c</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span> <span class="n">addr</span><span class="o">=</span><span class="n">addr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">height</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_on</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<div class="viewcode-block" id="oled_driver.power_on">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.power_on">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">power_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Turn on the OLED display and update internal state."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">poweron</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.power_off">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.power_off">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">power_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Turn off the OLED display and update internal state."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">poweroff</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.toggle_power">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.toggle_power">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_power</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Toggle display power state on/off.</span>
+
+<span class="sd">        :return: New power state of the display (bool).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">power_off</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">power_on</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.show_boot_screen">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.show_boot_screen">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_boot_screen</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Display the startup screen using the inherited show_logo() method."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show_logo</span><span class="p">(</span>
+            <span class="n">logo_x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">logo_y</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+            <span class="n">text_x</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span>
+            <span class="n">text_y</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span>
+            <span class="n">line1</span><span class="o">=</span><span class="s2">"Smart"</span><span class="p">,</span>
+            <span class="n">line2</span><span class="o">=</span><span class="s2">"Greenhouse"</span><span class="p">,</span>
+            <span class="n">line3</span><span class="o">=</span><span class="s2">"VUT Brno"</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.draw_bar">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.draw_bar">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_bar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">maximum</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Draw a horizontal progress bar scaled between minimum and maximum.</span>
+
+<span class="sd">        Taken from laboratory exercises:</span>
+<span class="sd">        https://gitlab.fekt.vut.cz/fryza/micropython-course-labs</span>
+
+<span class="sd">        :param x: Left X coordinate in pixels.</span>
+<span class="sd">        :param y: Top Y coordinate in pixels.</span>
+<span class="sd">        :param width: Total bar width in pixels.</span>
+<span class="sd">        :param value: Current measured value.</span>
+<span class="sd">        :param minimum: Lower scale bound (0% bar fill). Defaults to 0.</span>
+<span class="sd">        :param maximum: Upper scale bound (100% bar fill). Defaults to 100.</span>
+<span class="sd">        :param height: Total bar height in pixels. Defaults to 6.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Bar width and height must be at least 3 pixels"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">maximum</span> <span class="o">&lt;=</span> <span class="n">minimum</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Maximum must be greater than minimum"</span><span class="p">)</span>
+
+        <span class="n">clamped</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">minimum</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">maximum</span><span class="p">))</span>
+        <span class="n">inner_width</span> <span class="o">=</span> <span class="n">width</span> <span class="o">-</span> <span class="mi">2</span>
+        <span class="n">inner_height</span> <span class="o">=</span> <span class="n">height</span> <span class="o">-</span> <span class="mi">2</span>
+        <span class="n">filled_width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">inner_width</span> <span class="o">*</span> <span class="p">(</span><span class="n">clamped</span> <span class="o">-</span> <span class="n">minimum</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">maximum</span> <span class="o">-</span> <span class="n">minimum</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">inner_width</span><span class="p">,</span> <span class="n">inner_height</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">filled_width</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">filled_width</span><span class="p">,</span> <span class="n">inner_height</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.draw_measurement">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.draw_measurement">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_measurement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">,</span> <span class="n">is_alert</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Draw a measured quantity name, numeric value, optional alert mark, and bar graph.</span>
+
+<span class="sd">        Taken from laboratory exercises:</span>
+<span class="sd">        https://gitlab.fekt.vut.cz/fryza/micropython-course-labs</span>
+
+<span class="sd">        :param label: Name of the measured quantity ('Temp', 'Humidity', 'Soil').</span>
+<span class="sd">        :param value: Numeric reading, or None if sensor read failed.</span>
+<span class="sd">        :param unit: Unit string ('C' or '%').</span>
+<span class="sd">        :param y: Top Y coordinate of the row.</span>
+<span class="sd">        :param minimum: Lower tolerance limit (empty bar).</span>
+<span class="sd">        :param maximum: Upper tolerance limit (full bar).</span>
+<span class="sd">        :param is_alert: True to display an exclamation mark on the right.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"ERR"</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="n">bar_value</span> <span class="o">=</span> <span class="n">minimum</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="n">bar_value</span> <span class="o">=</span> <span class="n">value</span>
+
+        <span class="k">if</span> <span class="n">is_alert</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"!"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">draw_bar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mi">9</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bar_value</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.show_dashboard">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.show_dashboard">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_dashboard</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temp</span><span class="p">,</span> <span class="n">humidity</span><span class="p">,</span> <span class="n">soil_moisture</span><span class="p">,</span> <span class="n">fan_on</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">alerts</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Display the main greenhouse monitor screen with measured values, tolerance-scaled bars and fan operation indication.</span>
+
+<span class="sd">        :param temp: Air temperature in degrees Celsius (or None on error).</span>
+<span class="sd">        :param humidity: Relative air humidity in % (or None on error).</span>
+<span class="sd">        :param soil_moisture: Soil moisture in % (or None on error).</span>
+<span class="sd">        :param fan_on: Boolean indicating whether the fan relay is active.</span>
+<span class="sd">        :param limits: Dictionary of (min, max) tuples, e.g. {'temp': (19.0, 23.0), 'hum': (40.0, 60.0), 'soil': (40.0, 60.0)}.</span>
+<span class="sd">        :param alerts: Dictionary of alert flags, e.g. {'temp': False, 'hum': False, 'soil': False}.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"FAN:ON"</span> <span class="k">if</span> <span class="n">fan_on</span> <span class="k">else</span> <span class="s2">"FAN:OFF"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">alerts</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="mi">72</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"ALERT!"</span><span class="p">,</span> <span class="mi">76</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">hline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"temp"</span><span class="p">]</span>
+        <span class="n">h_min</span><span class="p">,</span> <span class="n">h_max</span> <span class="o">=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"hum"</span><span class="p">]</span>
+        <span class="n">s_min</span><span class="p">,</span> <span class="n">s_max</span> <span class="o">=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"soil"</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">draw_measurement</span><span class="p">(</span><span class="s2">"Temp"</span><span class="p">,</span> <span class="n">temp</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">alerts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"temp"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">draw_measurement</span><span class="p">(</span><span class="s2">"Humidity"</span><span class="p">,</span> <span class="n">humidity</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">h_min</span><span class="p">,</span> <span class="n">h_max</span><span class="p">,</span> <span class="n">alerts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hum"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">draw_measurement</span><span class="p">(</span><span class="s2">"Soil"</span><span class="p">,</span> <span class="n">soil_moisture</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="n">s_min</span><span class="p">,</span> <span class="n">s_max</span><span class="p">,</span> <span class="n">alerts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"soil"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="oled_driver.show_settings">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.oled_driver.show_settings">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_temp</span><span class="p">,</span> <span class="n">target_hum</span><span class="p">,</span> <span class="n">target_soil</span><span class="p">,</span> <span class="n">selected_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Display the threshold setup screen controlled by the rotary encoder.</span>
+
+<span class="sd">        :param target_temp: Target air temperature in degrees Celsius.</span>
+<span class="sd">        :param target_hum: Target air humidity in %.</span>
+<span class="sd">        :param target_soil: Target soil moisture in %.</span>
+<span class="sd">        :param selected_idx: Active row index (0=Temp, 1=Humidity, 2=Soil).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_on</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"SET TARGETS"</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"Temp    :"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_temp</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Humidity:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_hum</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Soil    :"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_soil</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">,</span> <span class="mi">48</span><span class="p">),</span>
+        <span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">val_str</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+            <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"&gt;"</span> <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="n">selected_idx</span> <span class="k">else</span> <span class="s2">" "</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">val_str</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="demo">
+<a class="viewcode-back" href="../../drivers.html#drivers.oled_driver.demo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">demo</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Code designed to test all functions."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2C</span><span class="p">,</span> <span class="n">Pin</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+    <span class="n">i2c0</span> <span class="o">=</span> <span class="n">I2C</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sda</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">scl</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">400_000</span><span class="p">)</span>
+    <span class="n">display</span> <span class="o">=</span> <span class="n">oled_driver</span><span class="p">(</span><span class="n">i2c0</span><span class="p">)</span>
+
+    <span class="n">limits</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"temp"</span><span class="p">:</span> <span class="p">(</span><span class="mf">19.0</span><span class="p">,</span> <span class="mf">23.0</span><span class="p">),</span> <span class="s2">"hum"</span><span class="p">:</span> <span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">),</span> <span class="s2">"soil"</span><span class="p">:</span> <span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">)}</span>
+
+    <span class="n">display</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span>
+    <span class="n">display</span><span class="o">.</span><span class="n">show_boot_screen</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">display</span><span class="o">.</span><span class="n">show_dashboard</span><span class="p">(</span>
+        <span class="n">temp</span><span class="o">=</span><span class="mf">21.0</span><span class="p">,</span>
+        <span class="n">humidity</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span>
+        <span class="n">soil_moisture</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span>
+        <span class="n">fan_on</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span>
+        <span class="n">alerts</span><span class="o">=</span><span class="p">{</span><span class="s2">"temp"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"hum"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"soil"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">display</span><span class="o">.</span><span class="n">show_dashboard</span><span class="p">(</span>
+        <span class="n">temp</span><span class="o">=</span><span class="mf">26.2</span><span class="p">,</span>
+        <span class="n">humidity</span><span class="o">=</span><span class="mf">65.0</span><span class="p">,</span>
+        <span class="n">soil_moisture</span><span class="o">=</span><span class="mf">38.0</span><span class="p">,</span>
+        <span class="n">fan_on</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span>
+        <span class="n">alerts</span><span class="o">=</span><span class="p">{</span><span class="s2">"temp"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"hum"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"soil"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">display</span><span class="o">.</span><span class="n">show_settings</span><span class="p">(</span><span class="n">target_temp</span><span class="o">=</span><span class="mf">21.0</span><span class="p">,</span> <span class="n">target_hum</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">target_soil</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">selected_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">demo</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Bacovcin, Jan Rozik.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
