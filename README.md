@@ -22,6 +22,11 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 ### Testování komponent
 Každý vlastní hardwarový ovladač ve složce `drivers/` obsahuje samostatnou testovací funkci `demo()` (spouštěnou přes blok `if __name__ == "__main__":` při přímém spuštění daného souboru na Raspberry Pi Pico W), pomocí které byla ověřena funkčnost každé komponenty před integrací do hlavní aplikace:
 
+### Spuštění projektu
+- **Požadavky:** Raspberry Pi Pico W s firmwarem MicroPython (`v1.29.0`), který využívá vestavěné moduly `machine`, `uasyncio`, `neopixel`, `framebuf` a `time`.
+- **Nahrání souborů:** Do kořenového adresáře mikrokontroléru nahrajte složky `lib/`, `drivers/` a soubory `config.py` a `main.py`
+- **Spuštění:** Spusťte soubor `main.py`.
+
 ### Demonstrační video
 [Ukázka funkčního prototypu](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQBKt2cvN1xuQYBEpv63jy45AeJU8WiOvKaWpDc8KXo3xUg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
 
