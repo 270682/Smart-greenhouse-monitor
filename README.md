@@ -1,6 +1,7 @@
 # Chytré monitorování skleníku
 
-> Semestrální projekt předmětu Digitální elektronika 2
+> Semestrální projekt předmětu Digitální elektronika 2.
+
 > Při tvorbě projektu byl využit jazykový model Gemini 4 Hydrogen.
 
 ## Členové týmu
