@@ -176,6 +176,7 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 
 ```text
 ├── drivers/                    # Vlastní objektové ovladače hardwaru
+│   ├── __init__.py             # Inicializační soubor balíčku pro Sphinx
 │   ├── oled_driver.py          # Rozhraní OLED displeje (dědí z SH1106_I2C)
 │   ├── soil_moisture_driver.py # Čtení a kalibrace senzoru vlhkosti půdy
 │   ├── relay_driver.py         # Ovládání relé ventilátoru (Active LOW)
@@ -186,7 +187,17 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 │   ├── bme280.py               # Ovladač senzoru BME280
 │   ├── adc_read.py             # Pomocné funkce pro průměrování ADC
 │   └── gpio_devices.py         # Obsluha tlačítka s ošetřením zákmitů (Button)
-├── docs/                       # Zdrojové soubory Sphinx dokumentace a schémata
+├── docs/                       # Sphinx dokumentace a podklady projektu
+│   ├── _build/                 # Vygenerovaná HTML dokumentace (docs/_build/html/index.html)
+│   ├── _static/                # Statické soubory šablony Sphinx
+│   ├── _templates/             # Vlastní šablony Sphinx
+│   ├── conf.py                 # Konfigurační soubor Sphinxu
+│   ├── index.rst               # Hlavní stránka dokumentace
+│   ├── modules.rst             # Přehled dokumentovaných modulů
+│   ├── drivers.rst             # Zdrojový soubor dokumentace ovladačů
+│   ├── Makefile                # Skript pro sestavení dokumentace (Linux/macOS)
+│   └── make.bat                # Skript pro sestavení dokumentace (Windows)
 ├── config.py                   # Konfigurace GPIO pinů, výchozích limitů a tolerancí
+├── diagram.jpg                 # Blokové schéma a zapojení systému
 ├── main.py                     # Hlavní aplikační logika
 └── README.md                   # Dokumentace projektu
