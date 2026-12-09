@@ -18,6 +18,9 @@ Uživatel může pomocí rotačního enkodéru v rozhraní nastavovat ideální 
 
 ## Realizace
 
+### Testování komponent
+Každý vlastní hardwarový ovladač ve složce `drivers/` obsahuje samostatnou testovací funkci `demo()` (spouštěnou přes blok `if __name__ == "__main__":` při přímém spuštění daného souboru na Raspberry Pi Pico W), pomocí které byla ověřena funkčnost každé komponenty před integrací do hlavní aplikace:
+
 ### Demonstrační video
 [Ukázka funkčního prototypu](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQBKt2cvN1xuQYBEpv63jy45AeJU8WiOvKaWpDc8KXo3xUg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
 
