@@ -74,6 +74,7 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 ### Tlačítko 
 * Jednoduchý mikrospínač 
 * Slouží k manuálnímu zapínání a vypínání OLED displeje
+* Při vypnutém displeji systém nereaguje na vstupy z rotačního enkodéru, aby nedošlo k nechtěné změně cílových hodnot naslepo.
 
 | Pin modulu | Odpovídající pin mikrokontroléru | Funkce |
 | :---: | :---: | :---: |
@@ -123,6 +124,7 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 * Adresovatelná RGB LED s integrovaným řídicím čipem WS2812.
 * Mikrokontrolér posílá po datovém pinu bitový tok s informací o intenzitě jednotlivých složek (24 bitů pro složky G, R, B - tj. 8 bitů pro jednu složku). Integrovaný řadič pomocí PWM modulace nastaví jas jednotlivých složek.
 * Poskytuje vizuální indikaci celkového stavu („nálady“) rostlin ve skleníku
+* Jednotlivé stavy v tabulce níže jsou seřazeny podle priority od nejvyšší po nejnižší - při souběhu více podmínek se vždy zobrazí stav s vyšší prioritou.
 * [Odkaz](https://wokwi.com/projects/481478909512718337) na simulaci v online programu Wokwi s testem použitého ovladače 
 
 | Pin modulu | Pin na Pico W | Funkce |
