@@ -36,7 +36,7 @@ Během oživování hardwaru se u kapacitního senzoru vlhkosti půdy projevily 
 
 Protože ADC vstupy mikrokontroléru **Raspberry Pi Pico W** tolerují maximálně **3,3 V**, bylo nutné výstupní napětí snížit odporovým děličem. Senzor má však vysokou výstupní impedanci (chová se jako měkký zdroj) a při prvním pokusu s nízkoohmovými rezistory došlo k zatížení výstupu a poklesu napětí na pouhých **300 mV**. Problém se podařilo vyřešit použitím odporového děliče s vyššími hodnotami odporů 51kΩ/68kΩ. 
 
-[Ukázka funkčního sensoru](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQCiltk8mwMSS4f2oTA7_h9hAZ3kMvs3aeZguSU190wILew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
+[Ukázka funkčního senzoru](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQCiltk8mwMSS4f2oTA7_h9hAZ3kMvs3aeZguSU190wILew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
 
 ## Vstupní moduly
 
