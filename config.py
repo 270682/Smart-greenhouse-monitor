@@ -21,8 +21,8 @@ RGB_LED_PIN = 22
 RGB_LED_BRIGHTNESS = 0.25
 
 # Soil moisture sensor calibration
-SOIL_DRY_VALUE = 52000
-SOIL_WET_VALUE = 24000
+SOIL_DRY_VALUE = 37500
+SOIL_WET_VALUE = 31500
 
 # Default target setpoints
 DEFAULT_TARGETS = {
