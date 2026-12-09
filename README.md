@@ -30,11 +30,13 @@ Každý vlastní hardwarový ovladač ve složce `drivers/` obsahuje samostatnou
 ### Demonstrační video
 [Ukázka funkčního prototypu](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQBKt2cvN1xuQYBEpv63jy45AeJU8WiOvKaWpDc8KXo3xUg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
 
-### Problém při integraci senzoru vlhkosti půdy
+### Integrace a přizpůsobení senzoru vlhkosti půdy
 
-Během oživování hardwaru se u kapacitního senzoru vlhkosti půdy projevily komplikace. I když výrobce udává, že je možné senzor napájet 3,3 V, při tomto napájecím napětí nefungoval správně. Při napájení 5 V senzor pracoval podle očekávání – při měření na suchém vzduchu byla hodnota výstupního napětí okolo **4,3 V** a při ponoření sensoru do vody se pohybovala okolo **3,2 V**. 
+Během oživování hardwaru se u kapacitního senzoru vlhkosti půdy projevily komplikace s napájecím napětím. Přestože výrobce uvádí provoz od 3,3 V, při tomto napětí senzor nepracoval spolehlivě. Při napájení **5 V** (z pinu `VBUS`) již senzor fungoval podle očekávání – na suchém vzduchu dával výstupní napětí okolo **4,3 V** a po ponoření do vody okolo **3,2 V**.
 
-Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi Pico W** (jehož ADC vstupy tolerují maximálně **3,3 V**), bylo by potřeba výstupní napětí snížit pomocí odporového děliče. Senzor má však vysokou výstupní impedanci (chová se jako měkký zdroj) a při pokusu o použití nízkoohmových rezistorů dostupných v laboratoři došlo k zatížení výstupu a poklesu napětí na pouhých **300 mV**, což znemožnilo jakékoliv smysluplné měření.
+Protože ADC vstupy mikrokontroléru **Raspberry Pi Pico W** tolerují maximálně **3,3 V**, bylo nutné výstupní napětí snížit odporovým děličem. Senzor má však vysokou výstupní impedanci (chová se jako měkký zdroj) a při prvním pokusu s nízkoohmovými rezistory došlo k zatížení výstupu a poklesu napětí na pouhých **300 mV**. Problém se podařilo vyřešit použitím odporového děliče s vyššími hodnotami odporů 51kΩ/68kΩ. 
+
+[Ukázka funkčního sensoru](https://vutbr-my.sharepoint.com/:v:/g/personal/270682_vutbr_cz/IQCiltk8mwMSS4f2oTA7_h9hAZ3kMvs3aeZguSU190wILew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0)
 
 ## Vstupní moduly
 
@@ -51,7 +53,8 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 | `SCL` | `GP27` | Hodinový signál sběrnice I2C1 |
 
 ### Senzor vlhkosti půdy
-* Kapacitní čidlo vlhkosti substrátu s analogovým napěťovým výstupem (`AOUT`) a napájením 3,3 V.
+* Kapacitní čidlo vlhkosti substrátu s analogovým napěťovým výstupem (`AOUT`) a napájením 5 V.
+* Analogový výstup je připojen na napěťový dělič 51kΩ/68kΩ. 
 * Naměřená kapacita je převedena na spojité analogové napětí (čím vyšší vlhkost, tím nižší výstupní napětí), které je mikrokontrolérem převedeno na digitální hodnotu pomocí 12bitového ADC převodníku.
 * Sleduje stav závlahy substrátu. Uživatel je při poklesu upozorněň na zalití.
 * [Odkaz](https://wokwi.com/projects/481414252056190977) na simulaci v online programu Wokwi s testem použitého ovladače 
@@ -59,7 +62,7 @@ Aby bylo možné tyto hodnoty bezpečně číst mikrokontrolérem **Raspberry Pi
 
 | Pin modulu | Odpovídající pin mikrokontroléru| Funkce |
 | :---: | :---: | :---: |
-| `VCC` | `3V3(OUT)` | Napájení modulu|
+| `VCC` | `5 V` | Napájení modulu|
 | `GND` | `GND` | Společná zem |
 | `AOUT` | `GP28` | Analogový výstupní signál (ADC2) |
 
